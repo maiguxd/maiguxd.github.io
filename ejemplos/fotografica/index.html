@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu Zapatería · Demo Fotográfica | Vitrina Barrio</title>
+<meta name="description" content="Una zapatería contada solo con fotos: detalle del material, catálogo, tallas y pedido por WhatsApp.">
+<meta property="og:title" content="Tu Zapatería · Demo Fotográfica"><meta property="og:description" content="Una zapatería contada solo con fotos: detalle del material, catálogo, tallas y pedido por WhatsApp."><meta property="og:type" content="website"><meta property="og:image" content="https://maiguxd.github.io/ejemplos/img/previa-fotografica.webp">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1015">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CDEB2C'/%3E%3Cpath d='M6 9h20v5h-7v12h-6V14H6z' fill='%23121311'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ejemplos/marco.css">
+<link rel="preload" as="image" href="/ejemplos/img/runner-neon-detalle.webp">
+<style>
+:root{--papel:#D5D6D4;--tinta:#121311;--gris:#4A4C49;--neon:#CDEB2C;--lado:clamp(16px,3vw,40px)}
+body{background:var(--papel);color:var(--tinta);font-size:17px;line-height:1.45}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.tienda{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 var(--lado);font-weight:600}
+.tienda b{font-weight:800;font-stretch:125%;letter-spacing:-.02em;font-size:18px}
+h1{font-size:clamp(5.6rem,15.5vw,14rem);font-weight:900;font-stretch:62%;line-height:.8;letter-spacing:-.025em}
+.camp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.lupa{position:sticky;top:0;height:min(100svh,980px);grid-row:1/4} .lupa img{width:100%;height:100%;object-fit:cover}
+.camp h1{position:relative;z-index:1;padding:22px var(--lado) 0}
+.entero img{width:100%;height:auto;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}
+.entero{margin-top:-6%}
+.ficha{padding:0 var(--lado) 48px;display:grid;gap:18px;max-width:640px}
+.linea{display:flex;justify-content:space-between;align-items:baseline;gap:16px} .linea h2,.linea h3{font-size:clamp(1.35rem,2.1vw,1.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.1} .linea span{font-size:clamp(1.2rem,1.7vw,1.5rem);font-weight:600;white-space:nowrap}
+.op{display:flex;flex-wrap:wrap;gap:2px} .op legend{float:left;width:100%;font-size:15px;color:var(--gris);margin-bottom:2px}
+.op button{min-width:44px;min-height:44px;padding:0 10px;border:0;background:none;font-weight:600;font-size:18px;cursor:pointer;font-variant-numeric:tabular-nums}
+.op button:hover{background:#C3C5C2} .op button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.lo{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 24px;background:var(--tinta);color:#fff;font-weight:700;font-size:18px;text-decoration:none;text-align:center} .lo:hover{background:var(--neon);color:var(--tinta)}
+.cat h2.tit{font-size:clamp(3.4rem,9vw,8rem);font-weight:900;font-stretch:62%;line-height:.85;letter-spacing:-.02em;padding:72px var(--lado) 28px}
+.mesa{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:64px}
+.par{grid-column:span 6;display:grid;align-content:start} .par figure{overflow:hidden} .par figure img{width:100%;height:auto}
+.par .det{display:none} .par .ficha{padding:20px var(--lado) 0}
+.par:is(:nth-child(3n+1),:nth-child(3n+2):last-child){grid-column:1/-1;grid-template-columns:repeat(12,minmax(0,1fr))}
+.par:is(:nth-child(3n+1),:nth-child(3n+2):last-child) .foto{grid-column:span 8} .par:is(:nth-child(3n+1),:nth-child(3n+2):last-child) .det{display:block;grid-column:span 4;grid-row:1/3} .par:is(:nth-child(3n+1),:nth-child(3n+2):last-child) .det img{height:100%;object-fit:cover} .par:is(:nth-child(3n+1),:nth-child(3n+2):last-child) .ficha{grid-column:span 8}
+.par:nth-child(6n+4) .det{grid-column:1/5} .par:nth-child(6n+4) .foto{grid-column:5/-1;grid-row:1} .par:nth-child(6n+4) .ficha{grid-column:5/-1}
+.fin{margin-top:80px;padding:28px var(--lado) 36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;border-top:2px solid var(--tinta)} .fin a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media (max-width:760px){
+  .camp{grid-template-columns:minmax(0,1fr)} .lupa{position:static;grid-row:auto;height:min(46svh,400px)} .lupa img{object-position:50% 62%}
+  .camp h1{padding-top:14px;font-size:min(27.5vw,8rem)} .entero{margin-top:-4%} .ficha{padding-bottom:0}
+  .cat h2.tit{padding-top:88px} .mesa{row-gap:56px} .par,.par:nth-child(n){grid-column:1/-1;grid-template-columns:minmax(0,1fr)} .par:nth-child(n)>*{grid-column:auto!important;grid-row:auto!important}
+  .par:is(:nth-child(3n+1),:nth-child(3n+2):last-child) .det{order:2;margin-top:22px;height:62vw} .fin{display:grid}
+}
+@media (prefers-reduced-motion:no-preference){.lupa img{animation:foco 1.4s cubic-bezier(.16,1,.3,1) both} @keyframes foco{from{transform:scale(1.12)}} .lupa{overflow:hidden}}
+</style>
+</head>
+<body>
+<nav class="vb" aria-label="Ejemplos de Vitrina Barrio">
+  <a href="/#muestras">← Volver al portafolio</a>
+  <ul>
+    <li><a href="/ejemplos/fotografica/" aria-current="page">Fotográfica</a></li>
+    <li><a href="/ejemplos/3d/">3D</a></li>
+    <li><a href="/ejemplos/hibrida/">Híbrida</a></li>
+  </ul>
+  <a class="cot" data-cotizar="Fotográfica" href="/ejemplos/" target="_blank" rel="noopener">Cotizar este diseño</a>
+</nav>
+<header class="tienda"><b>Tu Zapatería</b><span>Barrio Colorados</span></header>
+<main>
+<section class="camp" aria-label="Par destacado">
+  <figure class="lupa"><img src="/ejemplos/img/runner-neon-detalle.webp" width="900" height="1128" alt="Detalle de la malla neón, los cordones y las franjas negras del Adidas Runner" id="lupa"></figure>
+  <h1>Míralos de cerca</h1>
+  <figure class="entero"><img src="/ejemplos/img/runner-neon.webp" width="1200" height="675" alt="" id="entero"></figure>
+  <div class="ficha" id="prota"></div>
+</section>
+<section class="cat" id="catalogo"><h2 class="tit">También a $60.000</h2><div class="mesa" id="mesa"></div></section>
+</main>
+<footer class="fin"><p>Tienda de demostración. Precios y tallas de ejemplo.</p><p><a href="/ejemplos/">Comparar los tres diseños</a></p></footer>
+<noscript><p style="padding:20px">Activa JavaScript para ver las tallas y pedir por WhatsApp.</p></noscript>
+<script src="/ejemplos/datos.js"></script>
+<script>
+(function () {
+  const { REFS, PRECIO, tallas, pedir } = TZ;
+  // Ficha con tallas y botón de consulta. `colores` solo va en el par destacado.
+  function ficha(caja, ref, nivel, colores) {
+    caja.innerHTML = `<div class="linea"><${nivel}>${ref.nombre}</${nivel}><span>${PRECIO}</span></div>` +
+      (colores ? `<fieldset class="op col"><legend>Color</legend>${colores.map(c => `<button type="button" data-id="${c.id}" aria-pressed="${c === ref}">${c.color}</button>`).join('')}</fieldset>` : '') +
+      `<fieldset class="op tal"><legend>Talla</legend>${tallas(ref).map(t => `<button type="button" aria-pressed="false">${t}</button>`).join('')}</fieldset>` +
+      `<a class="lo" target="_blank" rel="noopener">Lo quiero</a>`;
+    const lo = caja.querySelector('.lo'), bs = [...caja.querySelectorAll('.tal button')];
+    lo.href = pedir(ref);
+    bs.forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') === 'true'; bs.forEach(x => x.setAttribute('aria-pressed', x === b && !on)); lo.href = pedir(ref, on ? 0 : b.textContent); lo.textContent = on ? 'Lo quiero' : 'Lo quiero en talla ' + b.textContent; });
+  }
+  const prota = document.getElementById('prota'), fam = REFS.filter(r => r.familia === REFS[0].familia);
+  function destacar(ref, foco) {
+    const l = document.getElementById('lupa'), e = document.getElementById('entero');
+    if (foco) { l.src = `/ejemplos/img/${ref.id}-detalle.webp`; l.alt = 'Detalle del material de ' + ref.nombre; }
+    e.src = `/ejemplos/img/${ref.id}.webp`; e.alt = ref.alt; ficha(prota, ref, 'h2', fam);
+    prota.querySelectorAll('.col button').forEach(b => b.onclick = () => destacar(REFS.find(r => r.id === b.dataset.id), true));
+    if (foco) prota.querySelector('.col [aria-pressed=true]').focus({ preventScroll: true });
+  }
+  destacar(REFS[0]);
+  const mesa = document.getElementById('mesa');
+  REFS.slice(1).forEach(r => { // el primero ya sale arriba, como par destacado
+    const a = document.createElement('article'); a.className = 'par';
+    a.innerHTML = `<figure class="foto"><img src="/ejemplos/img/${r.id}.webp" width="1200" height="675" loading="lazy" alt="${r.alt}"></figure><figure class="det"><img src="/ejemplos/img/${r.id}-detalle.webp" width="600" height="600" loading="lazy" alt="Detalle del material de ${r.nombre}"></figure><div class="ficha"></div>`;
+    ficha(a.querySelector('.ficha'), r, 'h3'); mesa.append(a);
+  });
+})();
+</script>
+</body>
+</html>

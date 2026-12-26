@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu Zapatería · Demo Híbrida | Vitrina Barrio</title>
+<meta name="description" content="Empieza con una foto, pasa al 3D mientras bajas y deja pedir por WhatsApp en todo momento.">
+<meta property="og:title" content="Tu Zapatería · Demo Híbrida"><meta property="og:description" content="Empieza con una foto, pasa al 3D mientras bajas y deja pedir por WhatsApp en todo momento."><meta property="og:type" content="website"><meta property="og:image" content="https://maiguxd.github.io/ejemplos/img/previa-hibrida.webp">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1015">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CDEB2C'/%3E%3Cpath d='M6 9h20v5h-7v12h-6V14H6z' fill='%23121311'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ejemplos/marco.css">
+<link rel="preload" as="image" href="/ejemplos/img/runner-neon.webp">
+<style>
+:root{--papel:#D5D6D4;--tinta:#121311;--claro:#F3F4F0;--gris:#A9ACA5;--neon:#CDEB2C;--lado:clamp(16px,3vw,40px);--barra:76px;--tope:89px}
+body{background:var(--tinta);color:var(--claro);font-size:17px;line-height:1.45;padding-bottom:var(--barra)}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+.paso{position:relative} .anim .paso{height:290svh}
+.escena{position:sticky;top:0;height:calc(100svh - var(--barra));min-height:480px;overflow:clip;--p:0}
+.capa{isolation:isolate;position:absolute;inset:0;overflow:hidden}
+.foto{background:var(--papel);color:var(--tinta)}
+.tres{background:var(--tinta);color:var(--neon);clip-path:inset(0 0 0 calc(100% - var(--p)*100%));visibility:hidden} .listo .tres{visibility:visible}
+.corte{z-index:1;position:absolute;top:0;bottom:0;left:calc(100% - var(--p)*100%);width:4px;margin-left:-2px;background:var(--neon);opacity:0;pointer-events:none} .pasando .corte{opacity:1}
+.tienda{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 var(--lado);font-weight:600} .tienda b{font-weight:800;font-stretch:125%;letter-spacing:-.02em;font-size:18px}
+.tit{position:absolute;z-index:1;left:var(--lado);top:64px;font-size:min(41vw,30svh,19rem);font-weight:900;font-stretch:62%;line-height:.84;letter-spacing:-.03em}
+.caja{position:absolute;left:50%;top:52%;width:max(132vw,60svh);max-width:none;aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.foto .caja img{width:100%;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 34%,#000 92%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 95%,transparent);mask-image:linear-gradient(transparent,#000 34%,#000 92%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+model-viewer{width:100%;height:100%;background:none;--poster-color:transparent;--progress-bar-color:transparent}
+.gira{z-index:2;position:absolute;left:var(--lado);right:var(--lado);bottom:calc(14px + var(--tope));display:flex;justify-content:center} .gira button{min-height:48px;padding:0 20px;border:0;background:var(--tinta);color:var(--claro);font-weight:700;cursor:pointer} .gira button:hover{background:#2c2e2a} .tres-on .gira button{background:var(--neon);color:var(--tinta)} .gira button:disabled{background:none;color:inherit;cursor:default;font-weight:600} .gira{color:var(--tinta)}
+@media (min-width:761px){:root{--tope:48px}.caja{width:min(100vw,125svh,1500px);top:55%} .tit{font-size:min(22vw,38svh,22rem)}}
+.cat{padding:88px 0 56px}
+.cat .en{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;padding:0 var(--lado) 28px} .cat h2{font-size:clamp(3rem,7.4vw,7rem);font-weight:900;font-stretch:62%;line-height:.86;letter-spacing:-.02em}
+.fl{display:flex;gap:4px} .fl button{width:52px;height:52px;border:0;background:#26282400;background:#262824;font-size:24px;cursor:pointer} .fl button:hover{background:var(--neon);color:var(--tinta)}
+.tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scroll-padding:0 var(--lado);padding:0 var(--lado);scrollbar-width:none} .tira::-webkit-scrollbar{display:none}
+.tira li{flex:0 0 min(86vw,900px);scroll-snap-align:start}
+.marco{position:relative;aspect-ratio:16/10;background:var(--papel);overflow:hidden} .marco img{width:100%;height:100%;object-fit:cover;transition:opacity .35s} .marco.girando img{opacity:0} .marco model-viewer{position:absolute;inset:0}
+.tira .pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:4px 16px;padding-top:14px} .tira h3{font-size:clamp(1.25rem,1.9vw,1.6rem);font-weight:700;letter-spacing:-.015em;line-height:1.2} .tira p{color:var(--gris)}
+.tira button{min-height:48px;padding:0 18px;border:0;background:var(--neon);color:var(--tinta);font-weight:700;cursor:pointer} .tira button:hover{background:#E2FA5A} .tira button:disabled{background:none;color:var(--gris);padding:0;font-weight:500;cursor:default}
+.barra{position:fixed;inset:auto 0 0;z-index:10;height:var(--barra);display:flex;align-items:center;gap:12px;padding:8px var(--lado);background:var(--claro);color:var(--tinta)}
+.barra .q{min-width:0;margin-right:auto;line-height:1.2} .barra strong{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .barra select{height:52px;padding:0 8px;border:2px solid var(--tinta);border-radius:0;background:var(--claro);font-weight:600;font-size:16px} .barra a{display:flex;align-items:center;min-height:52px;padding:0 22px;background:var(--tinta);color:var(--neon);font-weight:700;text-decoration:none;white-space:nowrap} .barra a:hover{background:#2c2e2a} .barra :focus-visible{outline-color:var(--tinta)}
+.fin{padding:28px var(--lado) 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;border-top:1px solid #3A3D37;color:var(--gris)} .fin a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--claro)}
+@media (max-width:760px){.barra{gap:8px} .barra strong{white-space:normal;font-size:15px;line-height:1.15} .barra .q span{font-size:15px} .barra a{padding:0 16px} .fin{display:grid} .fl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="vb" aria-label="Ejemplos de Vitrina Barrio">
+  <a href="/#muestras">← Volver al portafolio</a>
+  <ul>
+    <li><a href="/ejemplos/fotografica/">Fotográfica</a></li>
+    <li><a href="/ejemplos/3d/">3D</a></li>
+    <li><a href="/ejemplos/hibrida/" aria-current="page">Híbrida</a></li>
+  </ul>
+  <a class="cot" data-cotizar="Híbrida" href="/ejemplos/" target="_blank" rel="noopener">Cotizar este diseño</a>
+</nav>
+<main>
+<section class="paso" id="paso" aria-label="Par destacado">
+  <div class="escena" id="escena">
+    <div class="capa foto"><div class="tienda"><b>Tu Zapatería</b><span>Barrio Colorados</span></div><h1 class="tit">Míralo</h1><div class="caja"><img src="/ejemplos/img/runner-neon.webp" width="1200" height="675" alt="Tenis Adidas amarillo neón con tres franjas negras, vista lateral" fetchpriority="high"></div></div>
+    <div class="capa tres" id="tres"><div class="tienda" aria-hidden="true"><b>Tu Zapatería</b><span>Barrio Colorados</span></div><p class="tit">Gíralo</p><div class="caja" id="caja3"></div></div>
+    <i class="corte" aria-hidden="true"></i>
+    <div class="gira"><button type="button" id="gira" disabled>Preparando el 3D…</button></div>
+  </div>
+</section>
+<section class="cat" id="catalogo">
+  <div class="en"><h2>Todos a $60.000</h2><div class="fl"><button type="button" data-d="-1" aria-label="Par anterior">←</button><button type="button" data-d="1" aria-label="Par siguiente">→</button></div></div>
+  <ul class="tira" id="tira" tabindex="0" aria-label="Catálogo, desliza a los lados"></ul>
+</section>
+</main>
+<aside class="barra" aria-label="Pedir el par elegido"><div class="q"><strong id="bn">Adidas Runner Neón</strong><span>$60.000</span></div><label class="oculto" for="bt">Talla</label><select id="bt"></select><a id="lo" target="_blank" rel="noopener" href="/ejemplos/">Lo quiero</a></aside>
+<footer class="fin"><p>Tienda de demostración. Precios y tallas de ejemplo.</p><p><a href="/ejemplos/">Comparar los tres diseños</a></p></footer>
+<script src="/ejemplos/datos.js"></script>
+<script>
+(function () {
+  const { REFS, tallas, pedir, visor, hayWebGL, quieto } = TZ, $ = id => document.getElementById(id), raiz = document.documentElement;
+  /* Barra de pedido: funciona desde el primer momento, sin esperar al 3D ni a la animación. */
+  let ref = REFS[0]; const sel = $('bt'), lo = $('lo');
+  const enlace = () => { lo.href = pedir(ref, sel.value); };
+  function elegir(r) { const antes = sel.value; ref = r; $('bn').textContent = r.nombre; sel.innerHTML = '<option value="">Talla</option>' + tallas(r).map(t => `<option>${t}</option>`).join(''); if (tallas(r).includes(+antes)) sel.value = antes; enlace(); }
+  sel.onchange = enlace; elegir(ref);
+
+  /* De la foto al 3D: un corte barre la pantalla con el zapato en la misma pose y luego el modelo gira. */
+  const paso = $('paso'), esc = $('escena'), boton = $('gira'); let mv, p = 0, suelto = false, raf = 0;
+  const LADO = [90, 87], TRES = [38, 72], R = [.424, .5], suave = x => x * x * (3 - 2 * x), lim = x => Math.min(1, Math.max(0, x));
+  function pintar(corte, giro) {
+    p = corte; esc.style.setProperty('--p', corte.toFixed(4)); esc.classList.toggle('pasando', corte > .001 && corte < .999); raiz.classList.toggle('tres-on', corte > .5);
+    boton.textContent = corte > .5 ? 'Volver a la foto' : 'Girar en 3D'; $('tres').inert = corte < .5;
+    if (mv && !suelto) { const g = suave(giro); mv.cameraOrbit = `${LADO[0] + (TRES[0] - LADO[0]) * g}deg ${LADO[1] + (TRES[1] - LADO[1]) * g}deg ${R[0] + (R[1] - R[0]) * g}m`; mv.jumpCameraToGoal(); }
+  }
+  function alBajar() { raf = 0; const t = paso.offsetHeight - esc.offsetHeight, y = lim(-paso.getBoundingClientRect().top / t); if (y < .5) suelto = false; pintar(suave(lim((y - .06) / .44)), lim((y - .52) / .34)); }
+  boton.onclick = () => {
+    const ir = p <= .5;
+    if (raiz.classList.contains('anim')) { scrollTo({ top: paso.offsetTop + (ir ? (paso.offsetHeight - esc.offsetHeight) * .92 : 0), behavior: 'smooth' }); return; }
+    suelto = false; if (quieto) return pintar(+ir, +ir);
+    const t0 = performance.now(), de = p; (function f(t) { const k = lim((t - t0) / 1100), v = de + (ir - de) * suave(k); pintar(v, ir ? lim(k * 1.6 - .6) : v); if (k < 1) requestAnimationFrame(f); })(t0);
+  };
+  function traer() {
+    visor($('caja3'), REFS[0], { 'camera-orbit': '90deg 87deg .42m', scale: '1 1.12 1', 'camera-target': '0m .087m .012m', 'field-of-view': '30deg', 'min-camera-orbit': 'auto 20deg .3m', 'max-camera-orbit': 'auto 92deg .7m', 'min-field-of-view': '30deg', 'max-field-of-view': '30deg', ...(quieto ? { 'interpolation-decay': '0' } : {}) }).then(m => {
+      mv = m; raiz.classList.add('listo'); boton.disabled = false;
+      m.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction') suelto = true; });
+      // La animación con la bajada solo se activa si la persona sigue arriba; si ya bajó, queda el botón.
+      if (!quieto && scrollY < innerHeight * .5) { raiz.classList.add('anim'); addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(alBajar); }, { passive: true }); addEventListener('resize', alBajar); alBajar(); } else pintar(0, 0);
+    }).catch(() => { boton.hidden = true; });
+  }
+  const pronto = f => 'requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 400);
+  document.readyState === 'complete' ? pronto(traer) : addEventListener('load', () => pronto(traer));
+
+  /* Catálogo: fotos primero; el 3D de cada par se descarga solo si lo piden. */
+  const tira = $('tira'), gl = hayWebGL(); let activo;
+  const parar = () => { if (!activo) return; activo.m.querySelector('model-viewer')?.remove(); activo.m.classList.remove('girando'); activo.b.textContent = 'Girar en 3D'; activo = null; };
+  REFS.forEach(r => {
+    const li = document.createElement('li'); li.innerHTML = `<div class="marco"><img src="/ejemplos/img/${r.id}.webp" width="1200" height="675" loading="lazy" alt="${r.alt}"></div><div class="pie"><div><h3>${r.nombre}</h3><p>Tallas ${r.tallas[0]} a ${r.tallas[1]}</p></div></div>`; li._r = r;
+    if (r.modelo && gl) {
+      const b = document.createElement('button'), m = li.querySelector('.marco'); b.type = 'button'; b.textContent = 'Girar en 3D'; b.setAttribute('aria-label', 'Girar en 3D: ' + r.nombre); li.querySelector('.pie').append(b);
+      b.onclick = () => { if (activo?.b === b) { parar(); b.removeAttribute('aria-pressed'); return; } parar(); const yo = activo = { b, m }; b.textContent = 'Cargando…'; elegir(r);
+        visor(m, r, { 'camera-orbit': '40deg 74deg 78%' }).then(() => { if (activo === yo) { m.classList.add('girando'); b.textContent = 'Ver la foto'; } else m.querySelector('model-viewer')?.remove(); }).catch(() => { if (activo === yo) activo = null; b.textContent = 'El 3D no cargó'; b.disabled = true; }); };
+    }
+    tira.append(li);
+  });
+  const lis = [...tira.children], cerca = () => lis.reduce((a, l) => Math.abs(l.offsetLeft - tira.offsetLeft - tira.scrollLeft) < Math.abs(a.offsetLeft - tira.offsetLeft - tira.scrollLeft) ? l : a);
+  let espera; tira.addEventListener('scroll', () => { clearTimeout(espera); espera = setTimeout(() => { const l = tira.scrollLeft + tira.clientWidth >= tira.scrollWidth - 4 ? lis[lis.length - 1] : cerca(); if (l._r !== ref) elegir(l._r); }, 120); }, { passive: true });
+  document.querySelector('.fl').onclick = e => { const d = +e.target.dataset.d; if (d) tira.scrollBy({ left: d * (lis[0].offsetWidth + 16), behavior: quieto ? 'auto' : 'smooth' }); };
+})();
+</script>
+</body>
+</html>
